@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 100% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 100% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 100% 20%;
+
+    --primary: 210 100% 20%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 95%;
+    --secondary-foreground: 210 100% 20%;
+
+    --muted: 210 20% 95%;
+    --muted-foreground: 210 15% 45%;
+
+    --accent: 210 20% 95%;
+    --accent-foreground: 210 100% 20%;
+
+    --success: 134 61% 41%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 354 70% 54%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 210 100% 20%;
+
+    --radius: 0.75rem;
+
+    /* Custom design tokens - Premium Modern */
+    --hero-gradient: radial-gradient(ellipse 120% 100% at 50% 0%, hsl(210 100% 25%), hsl(210 100% 15%));
+    --mesh-gradient: 
+      radial-gradient(at 27% 37%, hsla(215, 98%, 61%, 0.15) 0px, transparent 50%),
+      radial-gradient(at 97% 21%, hsla(180, 95%, 55%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 52% 99%, hsla(210, 100%, 45%, 0.12) 0px, transparent 50%),
+      radial-gradient(at 10% 29%, hsla(256, 96%, 67%, 0.08) 0px, transparent 50%);
+    --button-gradient: linear-gradient(135deg, hsl(210 100% 20%), hsl(210 90% 30%));
+    --card-shadow: 0 4px 24px -1px rgba(0, 51, 102, 0.08), 0 2px 12px -1px rgba(0, 51, 102, 0.04);
+    --card-shadow-hover: 0 10px 40px -2px rgba(0, 51, 102, 0.15), 0 4px 20px -2px rgba(0, 51, 102, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.9);
+    --glow-primary: 0 0 40px rgba(0, 102, 204, 0.3);
+  }
+
+  .dark {
+    --background: 210 100% 6%;
+    --foreground: 0 0% 98%;
+
+    --card: 210 50% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 210 50% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 210 90% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 50% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 210 50% 15%;
+    --muted-foreground: 210 20% 70%;
+
+    --accent: 210 50% 18%;
+    --accent-foreground: 0 0% 98%;
+
+    --success: 134 61% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 354 70% 54%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 50% 18%;
+    --input: 210 50% 18%;
+    --ring: 210 80% 70%;
+
+    /* Custom design tokens for dark mode - Premium Modern */
+    --hero-gradient: radial-gradient(ellipse 120% 100% at 50% 0%, hsl(210 100% 12%), hsl(210 100% 6%));
+    --mesh-gradient: 
+      radial-gradient(at 27% 37%, hsla(215, 98%, 61%, 0.2) 0px, transparent 50%),
+      radial-gradient(at 97% 21%, hsla(180, 95%, 55%, 0.15) 0px, transparent 50%),
+      radial-gradient(at 52% 99%, hsla(210, 100%, 45%, 0.18) 0px, transparent 50%),
+      radial-gradient(at 10% 29%, hsla(256, 96%, 67%, 0.12) 0px, transparent 50%);
+    --button-gradient: linear-gradient(135deg, hsl(210 90% 45%), hsl(210 80% 55%));
+    --card-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.4), 0 2px 12px -1px rgba(0, 0, 0, 0.3);
+    --card-shadow-hover: 0 10px 40px -2px rgba(0, 0, 0, 0.6), 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+    --glass-bg: rgba(15, 23, 42, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glow-primary: 0 0 40px rgba(59, 130, 246, 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-bold;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-secondary;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/30 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/50;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--card-shadow);
+  }
+
+  .btn-gradient {
+    background: var(--button-gradient);
+    transition: all 0.3s ease;
+  }
+  
+  .btn-gradient:hover {
+    box-shadow: var(--glow-primary);
+    transform: translateY(-2px);
+  }
+
+  .hero-gradient {
+    background: var(--hero-gradient);
+    position: relative;
+  }
+  
+  .hero-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--mesh-gradient);
+    opacity: 0.8;
+    pointer-events: none;
+  }
+  
+  .mesh-bg {
+    background: var(--mesh-gradient);
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-primary/80 to-primary bg-clip-text text-transparent;
+  }
+  
+  .floating {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  
+  .glow-on-hover {
+    transition: all 0.3s ease;
+  }
+  
+  .glow-on-hover:hover {
+    box-shadow: var(--glow-primary);
+  }
+}
