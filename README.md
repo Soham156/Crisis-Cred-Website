@@ -320,9 +320,9 @@ For support or queries:
 - [x] WhatsApp Bot Integration ([Crisis-Cred-Agent](https://github.com/Soham156/Crisis-Cred-Agent))
 - [x] Web Application ([Crisis-Cred-Website](https://github.com/Soham156/Crisis-Cred-Website))
 - [x] Prototype Version ([Crisis-Cred](https://github.com/Soham156/Crisis-Cred))
+- [x] Multi-language support
 - [ ] Mobile application (iOS/Android)
 - [ ] Browser extension
-- [ ] Enhanced multi-language support
 - [ ] API for third-party integrations
 - [ ] Advanced analytics dashboard
 - [ ] Community fact-checking features
