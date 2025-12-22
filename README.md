@@ -282,13 +282,6 @@ npm test
 - **Password Hashing**: bcrypt for password security
 - **Input Validation**: Express validator
 
-## 📊 Key Statistics
-
-- **12.8K+** Claims Verified
-- **98.7%** Accuracy Rate
-- **24.5K** Active Users
-- **Real-time** Analysis
-
 ## 🤝 Contributing
 
 Contributions are welcome! Please follow these steps:
