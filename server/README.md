@@ -1,348 +1,470 @@
-# CrisisCred Backend API
+# Crisis Cred - Backend Server
 
-Complete backend API for the CrisisCred misinformation verification platform built with Node.js, Express, TypeScript, and MongoDB.
+Express-based backend API for the Crisis Cred AI-powered misinformation verification platform.
 
-## 🚀 Features
+## 🛠️ Tech Stack
 
-- **User Authentication** - JWT-based authentication with secure password hashing
-- **Claim Verification** - AI-powered misinformation detection and verification
-- **Analytics** - Comprehensive analytics and reporting
-- **Trends Tracking** - Real-time misinformation trend monitoring
-- **Batch Processing** - Upload and verify multiple claims at once
-- **Report Generation** - Create and download verification reports
-- **Role-Based Access** - User, Admin, and Authority roles
-- **Security** - Helmet, CORS, Rate Limiting, Input Validation
+- **Runtime**: Node.js
+- **Framework**: Express.js
+- **Language**: TypeScript
+- **AI Services**:
+  - Google Generative AI (Gemini)
+  - OpenAI GPT
+  - Tavily Search API
+  - SerpAPI
+- **Authentication**: JWT with bcryptjs
+- **Security**: Helmet, CORS, Rate Limiting
+- **Logging**: Winston, Morgan
+- **File Upload**: Multer
+- **Web Scraping**: Cheerio
+- **Communication**: Twilio (SMS)
+- **Utilities**: RSS Parser
 
 ## 📋 Prerequisites
 
-- Node.js >= 18.x
-- MongoDB >= 6.x
-- npm or yarn
+- Node.js (v18 or higher)
+- npm package manager
+- API keys for AI services (Google AI, OpenAI, Tavily, SerpAPI)
+- Twilio account (for SMS features)
 
-## 🛠️ Installation
+## 🚀 Getting Started
 
-### 1. Clone the repository
+### Installation
 
-```bash
-cd server
-```
-
-### 2. Install dependencies
+1. Install dependencies:
 
 ```bash
 npm install
 ```
 
-### 3. Set up environment variables
+2. Create a `.env` file in the server directory:
 
-Copy `.env.example` to `.env` and update with your values:
+```env
+# Server Configuration
+PORT=3000
+NODE_ENV=development
 
-```bash
-cp .env.example .env
+# Client URL
+CLIENT_URL=http://localhost:8080
+
+# Database Configuration (if applicable)
+# DATABASE_URL=your_database_url
+# DB_NAME=crisis_cred
+# DB_HOST=localhost
+# DB_PORT=5432
+
+# Authentication
+JWT_SECRET=your_super_secret_jwt_key_change_this_in_production
+JWT_EXPIRES_IN=7d
+BCRYPT_SALT_ROUNDS=10
+
+# AI Services
+GOOGLE_API_KEY=your_google_generative_ai_api_key
+OPENAI_API_KEY=your_openai_api_key
+TAVILY_API_KEY=your_tavily_api_key
+SERPAPI_KEY=your_serpapi_key
+
+# Twilio Configuration (SMS)
+TWILIO_ACCOUNT_SID=your_twilio_account_sid
+TWILIO_AUTH_TOKEN=your_twilio_auth_token
+TWILIO_PHONE_NUMBER=your_twilio_phone_number
+
+# Rate Limiting
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX_REQUESTS=100
+
+# File Upload
+MAX_FILE_SIZE=10485760
+UPLOAD_DIR=./uploads
+
+# Logging
+LOG_LEVEL=info
 ```
 
-### 4. Configure MongoDB
+### Development
 
-Make sure MongoDB is running locally or update `MONGODB_URI` in `.env` with your connection string.
-
-### 5. Start the development server
+Start the development server with hot reload:
 
 ```bash
 npm run dev
 ```
 
-The server will run on `http://localhost:5000`
+The API will be available at `http://localhost:3000`
+
+### Build
+
+Compile TypeScript to JavaScript:
+
+```bash
+npm run build
+```
+
+### Production
+
+Start the production server:
+
+```bash
+npm start
+```
+
+### Testing
+
+Run tests:
+
+```bash
+npm test
+```
+
+### Linting
+
+Run ESLint:
+
+```bash
+npm run lint
+```
 
 ## 📁 Project Structure
 
 ```
 server/
 ├── src/
-│   ├── controllers/      # Request handlers
+│   ├── controllers/              # Route controllers
+│   │   ├── analytics.controller.ts
 │   │   ├── auth.controller.ts
 │   │   ├── claim.controller.ts
-│   │   ├── analytics.controller.ts
-│   │   ├── trend.controller.ts
+│   │   ├── factcheck.controller.js
 │   │   ├── report.controller.ts
+│   │   ├── trend.controller.ts
 │   │   └── user.controller.ts
-│   ├── models/          # Database models
-│   │   ├── User.model.ts
+│   ├── models/                   # Data models
 │   │   ├── Claim.model.ts
+│   │   ├── Report.model.ts
 │   │   ├── Trend.model.ts
-│   │   └── Report.model.ts
-│   ├── routes/          # API routes
+│   │   └── User.model.ts
+│   ├── routes/                   # API routes
+│   │   ├── analytics.routes.ts
 │   │   ├── auth.routes.ts
 │   │   ├── claim.routes.ts
-│   │   ├── analytics.routes.ts
-│   │   ├── trend.routes.ts
+│   │   ├── factcheck.routes.js
 │   │   ├── report.routes.ts
+│   │   ├── trend.routes.ts
 │   │   └── user.routes.ts
-│   ├── middleware/      # Custom middleware
+│   ├── services/                 # Business logic
+│   │   ├── fact-check.service.js
+│   │   ├── llm.service.js
+│   │   └── claim-extraction.service.js
+│   ├── middleware/               # Express middleware
 │   │   ├── auth.middleware.ts
+│   │   ├── error-handler.js
 │   │   ├── errorHandler.ts
 │   │   └── notFound.ts
-│   └── server.ts        # Entry point
-├── .env                 # Environment variables
-├── .env.example         # Example environment variables
+│   ├── utils/                    # Utility functions
+│   │   └── logger.js
+│   ├── config.js                 # Configuration
+│   └── server.ts                 # Entry point
+├── uploads/                      # File upload directory
+├── dist/                         # Compiled JavaScript (gitignored)
 ├── package.json
 ├── tsconfig.json
-└── README.md
+└── vercel.json                   # Vercel deployment config
 ```
 
 ## 🔌 API Endpoints
 
 ### Authentication
 
-| Method | Endpoint | Description | Access |
-|--------|----------|-------------|--------|
-| POST | `/api/auth/register` | Register new user | Public |
-| POST | `/api/auth/login` | Login user | Public |
-| GET | `/api/auth/me` | Get current user | Private |
-| POST | `/api/auth/logout` | Logout user | Private |
+```
+POST   /api/auth/register      Register new user
+POST   /api/auth/login         Login user
+POST   /api/auth/logout        Logout user
+GET    /api/auth/me            Get current user info
+POST   /api/auth/refresh       Refresh access token
+```
+
+### Fact Checking
+
+```
+POST   /api/factcheck          Submit claim for verification
+GET    /api/factcheck/:id      Get verification result
+POST   /api/factcheck/batch    Batch verification
+POST   /api/factcheck/voice    Voice claim verification
+POST   /api/factcheck/image    Image claim verification
+```
 
 ### Claims
 
-| Method | Endpoint | Description | Access |
-|--------|----------|-------------|--------|
-| POST | `/api/claims` | Create new claim | Private |
-| GET | `/api/claims` | Get all user claims | Private |
-| GET | `/api/claims/:id` | Get single claim | Private |
-| DELETE | `/api/claims/:id` | Delete claim | Private |
-| POST | `/api/claims/batch` | Batch create claims | Private |
+```
+GET    /api/claims             Get all claims (paginated)
+GET    /api/claims/:id         Get specific claim
+POST   /api/claims             Create new claim
+PUT    /api/claims/:id         Update claim
+DELETE /api/claims/:id         Delete claim
+GET    /api/claims/user/:id    Get user's claims
+```
 
 ### Analytics
 
-| Method | Endpoint | Description | Access |
-|--------|----------|-------------|--------|
-| GET | `/api/analytics/overview` | Get analytics overview | Private |
-| GET | `/api/analytics/categories` | Get category breakdown | Private |
-| GET | `/api/analytics/regions` | Get regional distribution | Private |
-| GET | `/api/analytics/platforms` | Get platform analysis | Private |
-| GET | `/api/analytics/timeseries` | Get time series data | Private |
+```
+GET    /api/analytics/stats    Get platform statistics
+GET    /api/analytics/trends   Get trending topics
+GET    /api/analytics/reports  Get analytics reports
+```
 
 ### Trends
 
-| Method | Endpoint | Description | Access |
-|--------|----------|-------------|--------|
-| GET | `/api/trends` | Get trending topics | Public |
-| GET | `/api/trends/:id` | Get single trend | Public |
-| GET | `/api/trends/emerging` | Get emerging threats | Public |
-| POST | `/api/trends` | Create/update trend | Admin |
-| PATCH | `/api/trends/:id/false-rate` | Update false rate | Admin |
+```
+GET    /api/trends             Get misinformation trends
+GET    /api/trends/:id         Get specific trend
+POST   /api/trends             Create new trend
+PUT    /api/trends/:id         Update trend
+```
 
 ### Reports
 
-| Method | Endpoint | Description | Access |
-|--------|----------|-------------|--------|
-| POST | `/api/reports` | Generate report | Private |
-| GET | `/api/reports` | Get all reports | Private |
-| GET | `/api/reports/:id` | Get single report | Private |
-| DELETE | `/api/reports/:id` | Delete report | Private |
+```
+GET    /api/reports            Get all reports
+GET    /api/reports/:id        Get specific report
+POST   /api/reports            Submit new report
+PUT    /api/reports/:id        Update report status
+DELETE /api/reports/:id        Delete report
+```
 
 ### Users
 
-| Method | Endpoint | Description | Access |
-|--------|----------|-------------|--------|
-| GET | `/api/users/profile` | Get user profile | Private |
-| PUT | `/api/users/profile` | Update profile | Private |
-| PUT | `/api/users/change-password` | Change password | Private |
-| DELETE | `/api/users/account` | Delete account | Private |
-
-## 📝 Request/Response Examples
-
-### Register User
-
-**Request:**
-```json
-POST /api/auth/register
-{
-  "name": "John Doe",
-  "email": "john@example.com",
-  "password": "password123"
-}
+```
+GET    /api/users/profile      Get user profile
+PUT    /api/users/profile      Update user profile
+GET    /api/users/:id          Get user by ID
+PUT    /api/users/:id          Update user
+DELETE /api/users/:id          Delete user
 ```
 
-**Response:**
-```json
-{
-  "status": "success",
-  "data": {
-    "user": {
-      "id": "65abc123...",
-      "name": "John Doe",
-      "email": "john@example.com",
-      "role": "user"
-    },
-    "token": "eyJhbGciOiJIUzI1NiIs..."
-  }
-}
+## 🤖 AI Services
+
+### Fact Check Service
+
+The core fact-checking logic using multiple AI models:
+
+```javascript
+// src/services/fact-check.service.js
+- Multi-agent verification system
+- Source credibility analysis
+- Evidence gathering
+- Confidence scoring
 ```
 
-### Create Claim
+### LLM Service
 
-**Request:**
-```json
-POST /api/claims
-Headers: { "Authorization": "Bearer <token>" }
-{
-  "claimText": "COVID-19 vaccine contains microchips",
-  "claimType": "text",
-  "category": "Health"
-}
+Manages interactions with AI language models:
+
+```javascript
+// src/services/llm.service.js
+- Google Generative AI (Gemini)
+- OpenAI GPT integration
+- Prompt engineering
+- Response parsing
 ```
 
-**Response:**
-```json
-{
-  "status": "success",
-  "data": {
-    "claim": {
-      "id": "65abc456...",
-      "claimText": "COVID-19 vaccine contains microchips",
-      "truthScore": 15,
-      "confidence": 92,
-      "verdict": "false",
-      "sources": [...],
-      "verificationSteps": [...]
-    }
-  }
-}
+### Claim Extraction Service
+
+Extracts claims from various input formats:
+
+```javascript
+// src/services/claim-extraction.service.js
+- Text extraction
+- Image OCR
+- Voice transcription
+- Batch processing
 ```
 
-### Get Analytics Overview
+## 🔐 Security Features
 
-**Request:**
-```json
-GET /api/analytics/overview
-Headers: { "Authorization": "Bearer <token>" }
+### Implemented Security Measures
+
+- **Helmet.js**: Security headers
+- **CORS**: Configured for specific origins
+- **Rate Limiting**: Prevent API abuse
+- **JWT Authentication**: Secure token-based auth
+- **Password Hashing**: bcrypt with salt rounds
+- **Input Validation**: Express validator
+- **File Upload Limits**: Size and type restrictions
+- **Environment Variables**: Sensitive data protection
+
+### Rate Limiting Configuration
+
+```typescript
+const limiter = rateLimit({
+  windowMs: process.env.RATE_LIMIT_WINDOW_MS || 15 * 60 * 1000,
+  max: process.env.RATE_LIMIT_MAX_REQUESTS || 100,
+  message: 'Too many requests from this IP'
+});
 ```
 
-**Response:**
-```json
-{
-  "status": "success",
-  "data": {
-    "totalClaims": 156,
-    "verdictStats": [
-      { "verdict": "false", "count": 89 },
-      { "verdict": "true", "count": 45 },
-      { "verdict": "misleading", "count": 22 }
-    ],
-    "averageTruthScore": 62.5,
-    "falseDetectionRate": "57.1",
-    "categoryStats": [...],
-    "recentClaims": [...]
-  }
-}
+## 📝 Logging
+
+Winston logger with different levels:
+
+- **error**: Error messages
+- **warn**: Warning messages
+- **info**: Info messages (default)
+- **debug**: Debug messages
+
+Configure log level in `.env`:
+
+```env
+LOG_LEVEL=info
 ```
 
-## 🔐 Authentication
+## 🗄️ File Uploads
 
-The API uses JWT (JSON Web Tokens) for authentication. Include the token in the Authorization header:
+Multer configuration for file uploads:
 
+- **Max file size**: 10MB (configurable)
+- **Upload directory**: `./uploads`
+- **Supported formats**: Images, audio, documents
+
+## 🚢 Deployment
+
+### Vercel
+
+1. Configure environment variables in Vercel dashboard
+2. Deploy:
+
+```bash
+vercel --prod
 ```
-Authorization: Bearer <your_jwt_token>
-```
 
-## 🛡️ Security Features
+The `vercel.json` file includes:
 
-- **Password Hashing** - bcrypt with 10 salt rounds
-- **JWT Authentication** - Secure token-based auth
-- **Rate Limiting** - 100 requests per 15 minutes
-- **CORS** - Configured for frontend URL
-- **Helmet** - Security headers
-- **Input Validation** - express-validator
-- **Error Handling** - Centralized error handling
+- Build configuration
+- Environment variables
+- Route rewrites
 
-## 🗄️ Database Models
+### Traditional Hosting
 
-### User
-- name, email, password (hashed)
-- role (user, admin, authority)
-- avatar, isVerified
-- timestamps
-
-### Claim
-- userId, claimText, claimType
-- category, truthScore, confidence
-- verdict, status, sources
-- evidenceRetrieved, sentimentAnalysis
-- manipulationDetection, spreadAnalysis
-- verificationSteps, timestamps
-
-### Trend
-- topic, claimCount, falseRate
-- velocity, status, severity
-- affectedRegions, platforms
-- category, relatedClaims, timestamps
-
-### Report
-- userId, title, description
-- reportType, claims, format
-- metadata, fileUrl, timestamps
-
-## 🚀 Deployment
-
-### Build for production
+1. Build the project:
 
 ```bash
 npm run build
 ```
 
-### Start production server
+2. Set environment variables on your server
+
+3. Start the server:
 
 ```bash
-npm start
+NODE_ENV=production node dist/server.js
+```
+
+### Docker (Optional)
+
+Create a `Dockerfile`:
+
+```dockerfile
+FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+RUN npm run build
+EXPOSE 3000
+CMD ["npm", "start"]
 ```
 
 ## 🧪 Testing
+
+### Run Tests
 
 ```bash
 npm test
 ```
 
-## 📦 NPM Scripts
+### Test Coverage
 
-- `npm run dev` - Start development server with nodemon
-- `npm run build` - Build TypeScript to JavaScript
-- `npm start` - Start production server
-- `npm test` - Run tests
-- `npm run lint` - Run ESLint
+```bash
+npm run test:coverage
+```
 
-## 🌐 Environment Variables
+## 🔧 Environment Variables
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| NODE_ENV | Environment mode | development |
-| PORT | Server port | 5000 |
-| MONGODB_URI | MongoDB connection string | mongodb://localhost:27017/crisis-cred |
-| JWT_SECRET | JWT secret key | (required) |
-| JWT_EXPIRE | JWT expiration time | 7d |
-| CLIENT_URL | Frontend URL for CORS | http://localhost:8080 |
-| MAX_FILE_SIZE | Max upload size in bytes | 5242880 (5MB) |
-| RATE_LIMIT_WINDOW_MS | Rate limit window | 900000 (15min) |
-| RATE_LIMIT_MAX_REQUESTS | Max requests per window | 100 |
+| Variable             | Description    | Required | Default     |
+| -------------------- | -------------- | -------- | ----------- |
+| `PORT`               | Server port    | No       | 3000        |
+| `NODE_ENV`           | Environment    | No       | development |
+| `CLIENT_URL`         | Frontend URL   | Yes      | -           |
+| `JWT_SECRET`         | JWT secret key | Yes      | -           |
+| `JWT_EXPIRES_IN`     | Token expiry   | No       | 7d          |
+| `GOOGLE_API_KEY`     | Google AI key  | Yes      | -           |
+| `OPENAI_API_KEY`     | OpenAI key     | Yes      | -           |
+| `TAVILY_API_KEY`     | Tavily key     | Yes      | -           |
+| `SERPAPI_KEY`        | SerpAPI key    | Yes      | -           |
+| `TWILIO_ACCOUNT_SID` | Twilio SID     | No       | -           |
+| `TWILIO_AUTH_TOKEN`  | Twilio token   | No       | -           |
+
+## 🐛 Troubleshooting
+
+### Port Already in Use
+
+```bash
+# Find process using port 3000
+lsof -i :3000
+# Kill the process
+kill -9 <PID>
+```
+
+### Module Not Found
+
+```bash
+# Clear cache and reinstall
+rm -rf node_modules package-lock.json
+npm install
+```
+
+### TypeScript Compilation Errors
+
+```bash
+# Check TypeScript errors
+npx tsc --noEmit
+```
+
+### API Key Errors
+
+- Ensure all required API keys are set in `.env`
+- Verify API keys are valid and have proper permissions
+- Check API rate limits and quotas
+
+## 📊 Performance Optimization
+
+- **Compression**: Gzip compression enabled
+- **Caching**: Response caching where appropriate
+- **Database Indexing**: Optimize queries with indexes
+- **Load Balancing**: Use PM2 or clustering for production
+
+## 📚 Resources
+
+- [Express.js Documentation](https://expressjs.com)
+- [TypeScript Documentation](https://www.typescriptlang.org)
+- [Google AI Documentation](https://ai.google.dev)
+- [OpenAI API Documentation](https://platform.openai.com/docs)
+- [Tavily API Documentation](https://tavily.com/docs)
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Open a Pull Request
+When contributing to the backend:
+
+1. Follow TypeScript best practices
+2. Add proper error handling
+3. Write unit tests for new features
+4. Document API endpoints
+5. Use proper HTTP status codes
+6. Add input validation
+7. Follow the existing code structure
 
 ## 📄 License
 
-MIT
+MIT License - See the root LICENSE file for details.
 
-## 👥 Authors
+## 🔗 Related
 
-CrisisCred Team
-
-## 🆘 Support
-
-For support, email support@crisiscred.com or open an issue on GitHub.
-
----
-
-**Built with ❤️ for fighting misinformation**
+- [Frontend Client README](../client/README.md)
+- [Main Project README](../README.md)
